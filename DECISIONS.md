@@ -210,16 +210,28 @@ buyer. Building the CI gate before that is the platform mistake in a new costume
 
 ## What happens to the old platform
 
-**Archive, do not delete.** Three separate things, only one of which is urgent:
+**Archive the repo. Destroy everything else.** See [`TEARDOWN.md`](TEARDOWN.md)
+for the ordered procedure — that document is authoritative on execution.
 
-- **The repo** — archive. Git history is the record.
-- **The brain data** — 4,058 markdown files, already a git repo, already backed up
-  nightly to Storage Box, age-encrypted. The sovereignty design means the data
-  survives without the platform. **Preserve this regardless of everything else.**
-- **The running stack** — do NOT tear down 26 containers to stop maintaining them.
-  Deleting is emotionally satisfying and operationally risky; the box costs the
-  same either way. What must stop is the **spend and cron churn** (nightly Watson,
-  gbrain-dream, git-feed, PRISM corpus), not the containers.
+- **The repo** — archive on GitHub, do not delete. Git history is the record.
+- **The running stack and the box** — **destroyed.** `curia-prod` is deleted, ~$100/mo
+  recovered. There is no platform to keep containers running for.
+- **The brain data** — **not preserved.** 4,344 pages: 2,989 commodity encyclopedia,
+  310 `"User is asking about…"` placeholders, 748 stubs under 200 bytes. `people/`
+  contains *Aristotle*; `goals/` contains a stranger's visa application. The Storage
+  Box archives are `.age`-encrypted copies of the same junk. The library files were
+  uploaded from the founder's own machine and he has the originals.
+- **The secrets** — revoked, not archived.
+
+> **Correction, recorded deliberately.** This section originally said "do NOT tear
+> down 26 containers… the box costs the same either way" and "preserve the brain
+> regardless of everything else." Both were wrong, and both were my recommendation,
+> not the founder's decision. He overruled each with evidence — the box is a real
+> $100/mo line item on a solo founder's burn, and the brain is junk by measurement.
+> The wrong version is left visible rather than silently rewritten because this
+> document's whole purpose is to stop an agent contradicting a recent decision using
+> an older one. Anyone reading only the strikethrough gets the failure mode this
+> file exists to prevent.
 
 ---
 

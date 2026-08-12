@@ -21,7 +21,7 @@ instinct was already tested and rejected below (§Non-goals). Steps marked
 | Storage Box | `u595146` — **SHARED with hllmr-dev.** Only `/home/curia-prod` is Curia's |
 | Domains | `getcuria.ai`, `getcuria.app`, `getoryn.ai`, `getoryn.app` — all on Fastmail DNS, all A-records → `5.78.184.201` |
 | Credentials | 41 secrets in `/srv/curia/secrets/.env`; ~11 are externally-revocable |
-| Product code | Verification engine (2,628 LOC) still inside `/opt/curia/tools/foreman` |
+| Product code | Verification engine (1,719 LOC) — **extracted**, see `HLLMR/Curia` |
 
 ## Point B — target state
 
@@ -50,10 +50,11 @@ Do not reopen these. Each was proposed and killed with evidence:
 
 The verification engine is the entire reason for the pivot. Get it out first.
 
-- [ ] `git subtree split` `tools/foreman` + `.claude/agents/*.md` out of `/opt/curia`
-      into `~/curia`, history intact
-- [ ] **[FOUNDER]** create the GitHub remote and push
-- [ ] Verify: `~/curia` builds and `pytest` passes **with `/opt/curia` unmounted from `$PATH`** —
+- [x] Extract `tools/foreman` + the 4 code-track role files + `SOUL.md` into `~/curia`.
+      **Copied, not `subtree split` — platform git history was NOT carried.** It
+      remains in the archived `HLLMR/curia-app`; that was judged sufficient
+- [x] **[FOUNDER]** create the GitHub remote and push — `HLLMR/Curia`, pushed 2026-08-12
+- [x] Verify: `~/curia` builds and `pytest` passes (91 tests) **with `/opt/curia` unmounted from `$PATH`** —
       proves zero residual coupling
 
 **Gate:** do not proceed until the engine runs from `~/curia` on a machine that is not
@@ -61,12 +62,12 @@ The verification engine is the entire reason for the pivot. Get it out first.
 
 ## Phase 1 — Stop the bleeding (reversible, do today)
 
-- [ ] Disable cost-incurring crons in `/etc/cron.d/curia-monitor`: Watson ×2 daily,
+- [x] Disable cost-incurring crons in `/etc/cron.d/curia-monitor`: Watson ×2 daily,
       `gbrain_dream_nightly`, `git_feed_to_devbrain` (hourly), `giles_top_ten_rebuild`,
       `openrouter_credit_monitor`
-- [ ] Disable systemd timers: `curia-prism-corpus`, `curia-smoke-tier1`,
+- [x] Disable systemd timers: `curia-prism-corpus`, `curia-smoke-tier1`,
       `curia-traffic-monitor`, `curia-alert-dispatch`, `curia-traffic-digest`
-- [ ] Verify: `systemctl list-timers | grep curia` → empty; `crontab -l` and
+- [x] Verify: `systemctl list-timers | grep curia` → empty; `crontab -l` and
       `/etc/cron.d/curia-monitor` → no active Curia jobs
 
 **Effect:** OpenRouter spend stops immediately. Containers keep running. Fully reversible.

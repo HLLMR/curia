@@ -72,9 +72,9 @@ def build_user_prompt(task: Task, stage: str) -> str:
     base = (
         f"You are running the **{stage}** stage of Foreman task {task.id} as the "
         f"{role}.\n\n"
-        "Run your checkpoint first: query the dev-brain (MCP server `dev-brain`, "
-        "READ-ONLY) for the ADRs, existing code, and blast radius that govern this "
-        "before you act.\n\n"
+        "Run your checkpoint first: ground yourself in this repo's decision record "
+        "(DECISIONS.md, docs/, ADRs, git history) and in the existing code before "
+        "you act — what already governs this, what already exists, what it breaks.\n\n"
         f"## Task: {task.title}\n\n"
         f"{task.body.strip()}\n\n"
     )
@@ -159,25 +159,34 @@ def build_claude_argv(
     user_prompt: str,
     permission_mode: str,
 ) -> list[str]:
-    """The exact argv for `claude -p`, wired to the dev-brain MCP, JSON output.
+    """The exact argv for `claude -p`, JSON output.
 
     `permission_mode` is per-stage (see pipeline.permission_for_stage): read-only
     stages use `default`, the build stage uses `bypassPermissions` inside its
     isolated worktree. `plan` is never used — it orphans output to a plan file.
+
+    MCP is **optional**. Curia grew up wired to a `dev-brain` MCP server that ran
+    on the platform host; that host is gone. A repo that supplies its own
+    `.mcp.json` gets it passed through, and a repo that doesn't runs without it.
+    Passing `--mcp-config` for a file that does not exist makes every stage fail
+    at launch, so the flag is only added when the file is actually there.
     """
-    return [
+    argv = [
         "claude",
         "-p",
         user_prompt,
         "--append-system-prompt",
         system_prompt,
-        "--mcp-config",
-        str(cfg.mcp_config),
+    ]
+    if cfg.mcp_config.exists():
+        argv += ["--mcp-config", str(cfg.mcp_config)]
+    argv += [
         "--permission-mode",
         permission_mode,
         "--output-format",
         "json",
     ]
+    return argv
 
 
 def describe(cfg: Config, task: Task, argv: list[str], cwd: Path, permission_mode: str) -> str:
@@ -189,7 +198,7 @@ def describe(cfg: Config, task: Task, argv: list[str], cwd: Path, permission_mod
         f"  cwd (worktree): {cwd}\n"
         f"  branch:         {worktree_branch(task)}\n"
         f"  permission:     {permission_mode}\n"
-        f"  mcp:            dev-brain (read-only) via {cfg.mcp_config}\n"
+        f"  mcp:            {cfg.mcp_config if cfg.mcp_config.exists() else 'none (no .mcp.json)'}\n"
         f"  command:\n    {shown}\n"
         "  effect if --live: run the role, capture its output, append it to the "
         "task body, advance the stage (or gate if consequential)."

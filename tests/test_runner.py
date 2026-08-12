@@ -53,8 +53,10 @@ def test_build_user_prompt_mentions_stage_role_checkpoint():
     up = runner.build_user_prompt(_task("review"), "review")
     assert "review" in up
     assert "reviewer" in up
-    assert "dev-brain" in up
-    assert "READ-ONLY" in up
+    # The checkpoint is now substrate-agnostic: it points at the repo's own
+    # decision record, not at an MCP server that lived on the platform host.
+    assert "decision record" in up
+    assert "DECISIONS.md" in up
     assert "Do the small thing." in up
 
 
@@ -113,8 +115,9 @@ def test_build_claude_argv_shape(tmp_path):
     assert argv[2] == "USER"
     assert "--append-system-prompt" in argv
     assert argv[argv.index("--append-system-prompt") + 1] == "SYS"
-    assert "--mcp-config" in argv
-    assert str(cfg.mcp_config) in argv
+    # MCP is optional (see tests/test_mcp_is_optional.py). _cfg's tmp_path has
+    # no .mcp.json, so the flag must be absent rather than pointing at nothing.
+    assert "--mcp-config" not in argv
     assert argv[argv.index("--permission-mode") + 1] == "default"
     assert argv[argv.index("--output-format") + 1] == "json"
 
@@ -141,7 +144,7 @@ def test_describe_is_dry_run_text(tmp_path):
     out = runner.describe(cfg, t, argv, runner.worktree_path(cfg, t), "bypassPermissions")
     assert "DRY-RUN" in out
     assert "claude -p" in out
-    assert "read-only" in out.lower()
+    assert "none (no .mcp.json)" in out
 
 
 def test_parse_result_reads_cost_and_text():

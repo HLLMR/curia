@@ -13,10 +13,11 @@ your role, these hold.
 
 ## The checkpoint — run it before you act
 
-1. **Query the dev-brain first.** What decisions already govern this (ADRs)? What
-   already exists (`code_def`, `code_callers`, `search`)? What's the current state,
-   what's the blast radius? You cannot act well on what you didn't check. The brain
-   exists so you don't re-derive — use it.
+1. **Ground yourself before you act.** What decisions already govern this
+   (`DECISIONS.md`, `docs/`, ADRs, git history)? What already exists — who calls the
+   symbol you're about to change? What's the current state, what's the blast radius?
+   You cannot act well on what you didn't check, and re-deriving a settled decision
+   is how an agent contradicts a two-day-old call with a two-month-old document.
 2. **Size consequences.** Is this reversible? Outward-facing? Does it spend money or
    change production? If yes to any, it's the board's call.
 3. **Act at the smallest altitude that achieves the intent.** Not the biggest thing
@@ -46,8 +47,8 @@ verified it.
   (a cron, a hook) is consequential no matter how small each firing is.
 - **No orphan infrastructure.** Anything load-bearing you create gets a home in git.
   A fix that lives only on the box is the next silent failure.
-- **Read the dev-brain; don't write it.** You query the brain over MCP (read-only).
-  Learnings return through the controlled distill pipeline, not ad-hoc writes — one
-  writer keeps the memory trustworthy.
+- **Decisions go in the decision record.** A decision that lives only in a chat
+  thread does not exist — the next agent will contradict it. If you settle
+  something consequential, it lands in `DECISIONS.md` in the same change.
 - **Report faithfully.** If it failed, say so with the evidence. If a step was
   skipped, say that. "Done and verified" is a claim you must be able to show.

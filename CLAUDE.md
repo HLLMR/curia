@@ -63,6 +63,15 @@ Extracted from `HLLMR/curia-app` `tools/foreman` + its role files. Package renam
 `.curia`; roles now resolve to `roles/` instead of `.claude/agents/` and
 `docs/paperclip/`. 86 tests pass.
 
+**Resolved since the port:**
+
+- **The dev-brain dependency is gone.** All five role files and `runner.py` used to
+  mandate "query the dev-brain" as step 1 — an MCP server that ran on the destroyed
+  platform host. The checkpoint now grounds in this repo's own decision record and
+  git. MCP is **optional**: `--mcp-config` is passed only when `.mcp.json` exists,
+  so a repo that brings its own MCP still gets it. Guarded by
+  `tests/test_mcp_is_optional.py` (5 tests, verified non-vacuous by reverting).
+
 **Known residue, deliberately not yet changed** (behavior changes, not mechanical
 renames — do these consciously, not silently):
 
@@ -73,9 +82,21 @@ renames — do these consciously, not silently):
    this must become **config-driven**, not hardcoded.
 3. The `marketing` track exists in `pipeline.py` but its four role files were
    deliberately NOT carried over. Using `--track marketing` will fail. Remove the
-   track or restore the roles — decide, don't leave it half-alive.
-4. `curia/distill.py` writes session outcomes to a dev-brain MCP that belonged to
-   the archived platform. It will not work here.
+   track or restore the roles — decide, don't leave it half-alive. Note the other
+   half of the same break: `editor.md` verified copy against `docs/THESIS.md`,
+   which is in `salvage/docs/`. Restoring one without the other repeats the bug.
+4. `curia/distill.py` writes session outcomes to the dead dev-brain MCP. Unlike the
+   roles it was not rewired — it has no substitute yet. Decide: drop it, or point
+   it at a local file.
+
+## `salvage/` is not part of the product
+
+`salvage/` holds ~1,700 lines pulled off the platform host before it was destroyed.
+It is **not imported, not tested, not in CI, and not on the package path.** Nothing
+leaves it without being rewritten — copying a file out of `salvage/` unexamined is
+how the archived platform's coupling gets back in. Read `salvage/README.md` for
+what's there, and for the list of what was deliberately *not* carried (so it does
+not get re-litigated).
 
 ## The next task
 
