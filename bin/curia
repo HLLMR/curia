@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Curia CLI shim — run from a checkout without installing.
+exec python3 -m curia "$@"

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "curia"
+version = "0.1.0"
+description = "Make your AI coding agent prove its work. An adversarial verification gate that fails closed."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+authors = [{ name = "David Hellmer" }]
+keywords = ["ai", "agents", "code-review", "verification", "claude", "llm"]
+dependencies = ["pyyaml>=6"]
+
+[project.urls]
+Homepage = "https://getcuria.ai"
+Source = "https://github.com/HLLMR/Curia"
+
+[project.scripts]
+curia = "curia.cli:main"
+
+[tool.setuptools]
+packages = ["curia"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
