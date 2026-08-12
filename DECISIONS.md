@@ -98,7 +98,7 @@ system, returns `CONFIRMED` / `REFUTED` / `UNVERIFIED`, and **fails closed**.
   brand, no social grinding, no AUP to violate, no pigeonholing.
 - **It is not early.** Nobody feels the pain of forgotten context yet (Daniel
   proved that). *Everyone* using agents feels confidently-wrong output today.
-- **It is ~2,628 lines of Python + 723 lines of role definitions.** No
+- **It is ~1,719 lines of Python + 354 lines of role definitions.** No
   multi-tenancy, no encryption, no connectors, no portal, no 26 containers.
 - **Zero hardcoded platform paths in the engine** — verified; the coupling is all
   config. The extraction is small.
